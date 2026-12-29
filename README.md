@@ -91,12 +91,15 @@ All configuration is via environment variables in `.env`. See `.env.example` for
 |----------|----------|-------------|
 | `ORIGIN` | Yes | Public URL (e.g., `https://diff.yourdomain.com`) |
 | `POSTGRES_PASSWORD` | Yes | Database password |
+| `ADMIN_PASSWORD` | For admin | Password for the admin pages (`/feeds`, `/bot/profile`), any username. Without it they are disabled |
 | `BOT_USERNAME` | No | ActivityPub bot username (default: `bot`) |
 | `BOT_NAME` | No | Bot display name (default: `NewsDiff Bot`) |
 | `BLUESKY_HANDLE` | No | Bluesky handle for syndication |
 | `BLUESKY_PASSWORD` | No | Bluesky app password |
 | `LISTEN_PORT` | No | Port nginx listens on (default: `8080`) |
 | `SYNDICATE_RATE_MS` | No | Min gap between posts in ms (default: `300000` = 5 min) |
+| `ARTICLE_RECHECK_DAYS` | No | Keep re-checking articles for edits this many days after first seen, even off the feed (default: `30`; `0` disables) |
+| `XFF_DEPTH` | No | Proxies in front of the app, for per-address login throttling (default: `2` = this stack's nginx + your TLS proxy; `1` if nginx is exposed directly) |
 
 ## Updating
 
@@ -106,6 +109,8 @@ docker compose up -d
 ```
 
 The `migrate` service runs automatically on every startup, applying any new database migrations.
+
+**Upgrading from before December 2026:** add `ADMIN_PASSWORD` to your `.env` first. Admin pages used to be open; they are now disabled until a password is set.
 
 ## Building from source
 

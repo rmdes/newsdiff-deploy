@@ -31,6 +31,12 @@ services:
       SYNDICATE_RATE_MS: ${SYNDICATE_RATE_MS:-300000}
       ARCHIVE_ORG_ACCESS: ${ARCHIVE_ORG_ACCESS:-}
       ARCHIVE_ORG_SECRET: ${ARCHIVE_ORG_SECRET:-}
+      ARTICLE_RECHECK_DAYS: ${ARTICLE_RECHECK_DAYS:-30}
+      # Admin pages (/feeds, /bot/profile) are disabled until this is set.
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:-}
+      # Real client addresses for login throttling: nginx here + your TLS proxy = 2.
+      ADDRESS_HEADER: X-Forwarded-For
+      XFF_DEPTH: ${XFF_DEPTH:-2}
       IMAGE_DIR: /data/images
       BOT_CONFIG_DIR: /data/config
     volumes:
