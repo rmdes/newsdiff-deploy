@@ -92,6 +92,9 @@ All configuration is via environment variables in `.env`. See `.env.example` for
 | `ORIGIN` | Yes | Public URL (e.g., `https://diff.yourdomain.com`) |
 | `POSTGRES_PASSWORD` | Yes | Database password |
 | `ADMIN_PASSWORD` | For admin | Password for the admin pages (`/feeds`, `/bot/profile`), any username. Without it they are disabled |
+| `OIDC_ISSUER`, `OIDC_CLIENT_ID`, `OIDC_CLIENT_SECRET` | Instead of `ADMIN_PASSWORD` | Sign in to the admin pages with your own OpenID Connect provider. Redirect address: `<ORIGIN>/auth/callback` |
+| `OIDC_ALLOWED_EMAILS` | With OIDC | Who may sign in: comma-separated addresses, or `*` for everyone the provider lets in. Empty admits nobody |
+| `OIDC_SESSION_SECRET` | No | Signs the session cookies. Defaults to the client secret |
 | `BOT_USERNAME` | No | ActivityPub bot username (default: `bot`) |
 | `BOT_NAME` | No | Bot display name (default: `NewsDiff Bot`) |
 | `BLUESKY_HANDLE` | No | Bluesky handle for syndication |
